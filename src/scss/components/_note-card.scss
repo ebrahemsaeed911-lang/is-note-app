@@ -1,0 +1,137 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Note card (notes list item)
+// =============================================================
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: $space-3;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  cursor: pointer;
+  transition: background-color $transition, border-color $transition,
+              box-shadow $transition;
+
+  &:hover {
+    border-color: $color-border-strong;
+  }
+
+  // Selected card — light grey
+  &.is-selected {
+    background-color: $color-card-active;
+    border-color: $color-card-active;
+    box-shadow: none;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: $fs-base;
+  font-weight: $fw-semibold;
+  line-height: 1.35;
+  color: $color-text;
+  transition: color $transition;
+  @include line-clamp(2);
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.pin-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: -2px -2px 0 0;
+  border-radius: $radius-sm;
+  color: $color-muted;
+  opacity: 0.85;
+  transition: color $transition, background-color $transition, opacity $transition;
+
+  .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  &:hover {
+    color: $color-text;
+    background-color: rgba(17, 17, 17, 0.05);
+    opacity: 1;
+  }
+}
+
+.note-card.is-pinned .pin-btn {
+  color: $color-accent;
+  opacity: 1;
+}
+
+.preview {
+  font-size: $fs-xs;
+  line-height: 1.55;
+  color: $color-muted;
+  @include line-clamp(2);
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  margin-top: 2px;
+}
+
+.date {
+  font-size: $fs-2xs;
+  color: $color-muted;
+}
+
+.delete-btn {
+  padding: 2px 0;
+  font-size: $fs-2xs;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.01em;
+  color: $color-accent;
+  transition: color $transition;
+
+  &:hover {
+    color: $color-accent-hover;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+@include below-desktop {
+  .pin-btn {
+    width: 30px;
+    height: 30px;
+
+    .icon {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .delete-btn {
+    padding: 6px 0;
+  }
+}

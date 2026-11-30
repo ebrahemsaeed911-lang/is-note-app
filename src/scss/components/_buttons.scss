@@ -1,0 +1,45 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Buttons
+// =============================================================
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 38px;
+  padding: 0 $space-4;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  transition: background-color $transition, color $transition,
+              box-shadow $transition, transform $transition;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.primary-btn {
+  background-color: $color-accent;
+  color: #fff;
+
+  &:hover {
+    background-color: $color-accent-hover;
+  }
+}
+
+.quiet-btn {
+  background-color: transparent;
+  color: $color-text-soft;
+
+  &:hover {
+    background-color: $color-field;
+  }
+}

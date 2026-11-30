@@ -1,0 +1,27 @@
+// =============================================================
+//  Notes — main stylesheet
+//  Compile to: assets/css/style.css
+//  (Live Sass Compiler settings are in .vscode/settings.json)
+// =============================================================
+
+// 1. Tokens, mixins, breakpoints
+@use "abstracts" as *;
+
+// 2. Base
+@use "base/reset";
+@use "base/typography";
+
+// 3. Layout
+@use "layout/app-shell";
+@use "layout/topbar";
+@use "layout/drawer";
+@use "layout/sidebar";
+@use "layout/notes-column";
+@use "layout/panel";
+
+// 4. Components
+@use "components/buttons";
+@use "components/note-card";
+@use "components/note-form";
+@use "components/note-detail";
+@use "components/empty-state";

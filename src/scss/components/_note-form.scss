@@ -1,0 +1,141 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Add Note page + form
+// =============================================================
+
+.add-view {
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 4vw, 4rem) 4rem;
+}
+
+.view-head {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-6;
+}
+
+.view-title {
+  font-size: $fs-lg;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.01em;
+}
+
+.back-link {
+  display: none;
+}
+
+.note-form {
+  display: grid;
+  gap: $space-5;
+  max-width: 620px;
+}
+
+.field {
+  display: grid;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.label {
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.01em;
+  color: $color-muted;
+}
+
+.hint {
+  font-weight: $fw-regular;
+  color: $color-placeholder;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: $space-3 $space-4;
+  font-size: $fs-base;
+  line-height: $lh-base;
+  color: $color-text;
+  background-color: $color-field;
+  border: 1px solid $color-field;
+  border-radius: $radius-sm;
+  appearance: none;
+  transition: background-color $transition, border-color $transition,
+              box-shadow $transition;
+
+  &::placeholder {
+    color: $color-placeholder;
+  }
+
+  &:hover {
+    background-color: #f2f2f2;
+  }
+
+  &:focus {
+    outline: none;
+    background-color: $color-field-focus;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.14);
+  }
+}
+
+.text-area {
+  min-height: 190px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding-top: $space-1;
+}
+
+@include below-desktop {
+  .add-view {
+    padding: $space-4 $space-4 3rem;
+  }
+
+  .view-head {
+    margin-bottom: $space-5;
+  }
+
+  .back-link {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: -8px;
+    border-radius: $radius-md;
+    color: $color-text-soft;
+
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background-color: $color-field;
+    }
+  }
+
+  .text-area {
+    min-height: 160px;
+  }
+
+  .form-actions .action-btn {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}
+
+@include tablet {
+  .add-view {
+    padding: $space-6 $space-6 3rem;
+  }
+
+  .form-actions .action-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+}

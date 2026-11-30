@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Almdrasa-Notes - a small, responsive note taking app."
+    />
+    <title>Almdrasa-Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body class="notes-app">
+    <!-- Mobile drawer controller (pure CSS) -->
+    <input
+      class="menu-toggle"
+      type="checkbox"
+      id="menu-toggle"
+      aria-label="Toggle menu"
+    />
+
+    <!-- ============ MOBILE TOP BAR ============ -->
+    <header class="topbar" role="banner">
+      <label
+        class="header-btn"
+        id="open-menu-btn"
+        for="menu-toggle"
+        aria-label="Open menu"
+      >
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </label>
+
+      <a class="top-logo" href="#notes-column">Almdrasa-Notes</a>
+
+      <button
+        class="header-btn"
+        id="search-btn"
+        type="button"
+        aria-label="Open search"
+        aria-controls="nav-sidebar"
+        aria-expanded="false"
+      >
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Drawer backdrop (mobile only) -->
+    <div class="backdrop" aria-hidden="true">
+      <label
+        class="close-area"
+        id="close-menu-btn"
+        for="menu-toggle"
+        aria-label="Close menu"
+      ></label>
+    </div>
+
+    <!-- ============ COLUMN 1 · SIDEBAR ============ -->
+    <aside class="sidebar" id="nav-sidebar" aria-label="Main navigation">
+      <a class="side-logo" href="#notes-column">Almdrasa-Notes</a>
+
+      <div class="search-box" role="search">
+        <svg
+          class="search-icon icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+        <input
+          class="search-input"
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder="Search"
+          aria-label="Search notes"
+          autocomplete="off"
+        />
+      </div>
+
+      <nav class="nav" aria-label="Views">
+        <a class="nav-link notes-link is-active" href="#notes-column">Notes</a>
+        <a class="nav-link add-link" href="#add-view">Add Notes</a>
+      </nav>
+    </aside>
+    <!-- ============ COLUMN 2 · NOTES LIST ============ -->
+    <section class="notes-col" id="notes-column" aria-label="Notes">
+      <!-- Pinned notes -->
+      <section
+        class="note-group"
+        id="pinned-section"
+        data-testid="pinned-notes"
+        hidden
+      >
+        <h2 class="group-title">PINNED</h2>
+        <ul class="note-list" id="pinned-list">
+          <!-- Pinned notes are rendered here by your JS. -->
+        </ul>
+      </section>
+
+      <!-- Other notes -->
+      <section class="note-group" id="other-section" data-testid="other-notes">
+        <h2 class="group-title">Notes</h2>
+        <ul class="note-list" id="other-list">
+          <!-- Unpinned notes are rendered here by your JS. -->
+        </ul>
+      </section>
+
+      <!-- Empty list message -->
+      <div class="empty-state" id="empty-state">
+        <svg
+          class="empty-icon icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 3h9l4 4v14H6z" />
+          <path d="M9 12h7M9 16h5" />
+        </svg>
+        <p class="empty-title" id="empty-title">No notes yet</p>
+        <p class="empty-text" id="empty-text">
+          Your notes will show up here. Start by adding your first one.
+        </p>
+        <a class="action-btn primary-btn empty-btn" href="#add-view"
+          >Add Note</a
+        >
+      </div>
+    </section>
+
+    <!-- ============ COLUMN 3 · READING / ADD PANE ============ -->
+    <main class="note-panel" id="note-panel" role="main">
+      <!-- READING PANE -->
+      <article class="note-view" id="note-view" aria-label="Note view">
+        <a class="float-btn" href="#add-view" aria-label="Add note">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </a>
+      </article>
+
+      <!-- ADD NOTE PAGE -->
+      <section class="add-view" id="add-view" aria-labelledby="add-title">
+        <header class="view-head">
+          <a class="back-link" href="#notes-column" aria-label="Back to notes">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+          </a>
+          <h2 class="view-title" id="add-title">Add Note</h2>
+        </header>
+
+        <form
+          class="note-form"
+          id="note-form"
+          action="#"
+          method="post"
+          novalidate
+        >
+          <div class="field">
+            <label class="label" for="title-input">
+              Title <span class="hint">(optional)</span>
+            </label>
+            <input
+              class="input"
+              id="title-input"
+              name="title"
+              type="text"
+              data-testid="note-title"
+              autocomplete="off"
+              placeholder="e.g. Shopping list"
+            />
+          </div>
+
+          <div class="field">
+            <label class="label" for="text-input">Note</label>
+            <textarea
+              class="input text-area"
+              id="text-input"
+              name="text"
+              data-testid="note-text"
+              rows="8"
+              required
+              placeholder="Write your note here..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button
+              class="action-btn primary-btn"
+              type="submit"
+              id="add-note-btn"
+              data-testid="add-note"
+            >
+              Add Note
+            </button>
+            <button
+              class="action-btn primary-btn"
+              type="submit"
+              id="add-pinned-btn"
+            >
+              Add Pinned Note
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="assets/js/app.js" defer></script>
+  </body>
+</html>

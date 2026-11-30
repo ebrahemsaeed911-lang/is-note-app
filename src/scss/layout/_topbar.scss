@@ -1,0 +1,62 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Mobile / tablet top bar
+//  hamburger · logo · search
+// =============================================================
+
+.topbar {
+  display: none;
+}
+
+@include below-desktop {
+  .topbar {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: $space-1;
+    height: $topbar-height;
+    padding: 0 $space-2;
+    background-color: $color-bg;
+    border-bottom: 1px solid $color-border;
+    grid-area: topbar;
+    z-index: $z-topbar;
+  }
+
+  .top-logo {
+    justify-self: center;
+    font-family: $font-logo;
+    font-size: 1.0625rem;
+    font-weight: $fw-bold;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: $color-accent;
+    white-space: nowrap;
+  }
+
+  .header-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-md;
+    color: $color-text-soft;
+    cursor: pointer;
+    transition: background-color $transition, color $transition;
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background-color: $color-field;
+    }
+  }
+}
+
+@include tablet {
+  .topbar {
+    padding: 0 $space-4;
+  }
+}

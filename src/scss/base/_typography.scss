@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Typography
+// =============================================================
+
+body {
+  font-family: $font-sans;
+  font-size: $fs-base;
+  font-weight: $fw-regular;
+  line-height: $lh-base;
+  color: $color-text;
+  background-color: $color-bg;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $fw-semibold;
+  line-height: $lh-tight;
+  color: $color-text;
+}
+
+p {
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background-color: rgba($color-accent, 0.2);
+  color: $color-text;
+}
+
+// Generic icon sizing — every inline SVG carries .icon
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}

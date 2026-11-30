@@ -1,0 +1,111 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Reading pane + floating add button
+// =============================================================
+
+.note-view {
+  padding: clamp(1.75rem, 3.5vw, 3.5rem) clamp(1.5rem, 4vw, 4rem) 7rem;
+}
+
+.note-title {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 1.4vw + 1rem, 2.125rem);
+  font-weight: $fw-bold;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: $color-text;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: $space-3;
+  font-size: $fs-xs;
+  color: $color-muted;
+}
+
+.meta-sep {
+  color: $color-border-strong;
+}
+
+.note-text {
+  display: grid;
+  gap: $space-4;
+  max-width: 34rem;
+  margin-top: $space-6;
+  font-size: $fs-base;
+  line-height: $lh-loose;
+  color: $color-text-soft;
+
+  strong {
+    color: $color-text;
+    font-weight: $fw-semibold;
+  }
+}
+
+// ---- Floating action button --------------------------------
+.float-btn {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+  z-index: $z-fab;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: $radius-pill;
+  background-color: $color-accent;
+  color: #fff;
+  box-shadow: $shadow-fab;
+  transition: background-color $transition, transform $transition,
+              box-shadow $transition;
+
+  .icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+  }
+
+  &:hover {
+    background-color: $color-accent-hover;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@include below-desktop {
+  .note-view {
+    padding: $space-5 $space-4 6rem;
+  }
+
+  .note-title {
+    max-width: none;
+    font-size: 1.5rem;
+  }
+
+  .note-text {
+    margin-top: $space-5;
+    max-width: 100%;
+  }
+
+  .float-btn {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@include tablet {
+  .note-view {
+    padding: $space-6 $space-6 6rem;
+  }
+
+  .note-text {
+    max-width: 42rem;
+  }
+}

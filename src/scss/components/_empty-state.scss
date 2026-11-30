@@ -1,0 +1,56 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Empty notes list (column 2)
+//  Visible by default; hidden by CSS as soon as one note card
+//  exists anywhere in the column — no JS needed.
+// =============================================================
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 60vh;
+  padding: $space-8 $space-3;
+  text-align: center;
+  color: $color-muted;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.notes-col:has([data-testid="note"]):not(.is-search-empty) .empty-state {
+  display: none;
+}
+
+// No notes at all → hide the "PINNED" / "Notes" labels too
+.notes-col:not(:has([data-testid="note"])) .group-title {
+  display: none;
+}
+
+.empty-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: $space-1;
+  color: $color-border-strong;
+}
+
+.empty-title {
+  font-size: $fs-md;
+  font-weight: $fw-semibold;
+  color: $color-text;
+}
+
+.empty-text {
+  max-width: 24ch;
+  font-size: $fs-xs;
+  line-height: 1.6;
+  color: $color-muted;
+}
+
+.empty-btn {
+  margin-top: $space-2;
+}

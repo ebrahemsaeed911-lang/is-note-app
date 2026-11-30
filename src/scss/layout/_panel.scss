@@ -1,0 +1,79 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Column 3 · Panel (reading pane / add note page)
+// =============================================================
+
+.note-panel {
+  grid-area: panel;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background-color: $color-bg;
+  overflow-y: auto;
+  overflow-x: hidden;
+  @include scrollbar-thin;
+}
+
+// ---- Default (desktop) ---------------------------------------
+.note-view {
+  display: block;
+}
+
+.add-view {
+  display: none;
+}
+
+body:has(.add-view:target) .add-view,
+body.is-adding .add-view {
+  display: block;
+}
+
+body:has(.add-view:target) .note-view,
+body.is-adding .note-view {
+  display: none;
+}
+
+// ---- Below desktop: one pane at a time -----------------------
+@include below-desktop {
+  .note-panel {
+    display: none;
+    grid-area: main;
+  }
+
+  body:has(.note-view:target) .note-panel,
+  body:has(.add-view:target) .note-panel,
+  body.is-viewing .note-panel,
+  body.is-adding .note-panel {
+    display: block;
+  }
+
+  .notes-col {
+    display: block;
+  }
+
+  body:has(.note-view:target) .notes-col,
+  body:has(.add-view:target) .notes-col,
+  body.is-viewing .notes-col,
+  body.is-adding .notes-col {
+    display: none;
+  }
+
+  .note-view {
+    display: none;
+  }
+
+  body:has(.note-view:target) .note-view,
+  body.is-viewing .note-view {
+    display: block;
+  }
+
+  .add-view {
+    display: none;
+  }
+
+  body:has(.add-view:target) .add-view,
+  body.is-adding .add-view {
+    display: block;
+  }
+}

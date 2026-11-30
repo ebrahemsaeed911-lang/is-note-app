@@ -1,0 +1,96 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  Column 2 · Notes list
+// =============================================================
+
+.notes-col {
+  grid-area: notes;
+  min-width: 0;
+  min-height: 0;
+  padding: $space-5 $space-4;
+  background-color: $color-notes-col;
+  border-right: 1px solid $color-border;
+  overflow-y: auto;
+  overflow-x: hidden;
+  @include scrollbar-thin;
+}
+
+.note-group {
+  &[hidden] {
+    display: none;
+  }
+
+  & + & {
+    margin-top: $space-5;
+  }
+}
+
+.group-title {
+  margin-bottom: $space-2;
+  font-size: $fs-2xs;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.1em;
+  color: $color-accent;
+}
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+@include desktop {
+  .notes-app:has(.empty-state):not(:has([data-testid="note"])):not(
+      :has(.add-view:target)
+    ):not(.is-adding) {
+    .notes-col {
+      display: flex;
+      flex-direction: column;
+      grid-column: 2 / 4;
+      border-right: 0;
+    }
+
+    .note-panel {
+      display: none;
+    }
+
+    .empty-state {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .empty-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .empty-title {
+      font-size: $fs-lg;
+    }
+
+    .empty-text {
+      max-width: 42ch;
+      font-size: $fs-base;
+    }
+  }
+}
+
+// ---- Below desktop: the list becomes the main column ---------
+@include below-desktop {
+  .notes-col {
+    grid-area: main;
+    padding: $space-4;
+    border-right: 0;
+  }
+}
+
+@include tablet {
+  .notes-col {
+    padding: $space-6 $space-5;
+  }
+
+  .note-list {
+    gap: $space-3;
+  }
+}

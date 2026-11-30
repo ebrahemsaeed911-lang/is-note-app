@@ -1,0 +1,43 @@
+@use "../abstracts" as *;
+
+// =============================================================
+//  App shell
+//  Desktop (1440): sidebar | notes list | reading pane
+//  Tablet / Mobile: top bar + one column at a time
+// =============================================================
+
+html,
+body {
+  height: 100%;
+}
+
+.notes-app {
+  display: grid;
+  grid-template-columns: $sidebar-width $notes-width minmax(0, 1fr);
+  grid-template-rows: 100%;
+  grid-template-areas: "sidebar notes panel";
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: $color-bg;
+
+  @include below-desktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: $topbar-height minmax(0, 1fr);
+    grid-template-areas:
+      "topbar"
+      "main";
+  }
+}
+
+// The drawer checkbox is visually hidden but stays focusable.
+.menu-toggle {
+  @include visually-hidden;
+}
+
+// The drawer only exists below 1024px, so the control is removed on desktop.
+@media (min-width: 1024px) {
+  .menu-toggle {
+    display: none;
+  }
+}
